@@ -7,6 +7,16 @@ describe('DestinasiController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [DestinasiController],
+      providers: [
+        {
+          provide: 'DESTINASI_SERVICE',
+          useValue: { send: jest.fn(), emit: jest.fn() },
+        },
+        {
+          provide: 'RESERVASI_SERVICE',
+          useValue: { send: jest.fn(), emit: jest.fn() },
+        },
+      ],
     }).compile();
 
     controller = module.get<DestinasiController>(DestinasiController);

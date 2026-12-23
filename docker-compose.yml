@@ -1,0 +1,42 @@
+# version: "3.9"
+services:
+  mariadb:
+    image: mariadb:11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wisataku_db
+      MYSQL_USER: wisataku_user
+      MYSQL_PASSWORD: wisataku_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  service-destinasi:
+    build: ./service-destinasi
+    environment:
+      DATABASE_URL: mysql://wisataku_user:wisataku_pass@mariadb:3306/wisataku_db
+    depends_on:
+      - mariadb
+
+  service-reservasi:
+    build: ./service-reservasi
+    environment:
+      DATABASE_URL: mysql://wisataku_user:wisataku_pass@mariadb:3306/wisataku_db
+    depends_on:
+      - mariadb
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: rahasia_wisataku_produksi
+      SERVICE_DESTINASI_HOST: service-destinasi
+      SERVICE_RESERVASI_HOST: service-reservasi
+    depends_on:
+      - service-destinasi
+      - service-reservasi
+
+volumes:
+  mariadb_data:

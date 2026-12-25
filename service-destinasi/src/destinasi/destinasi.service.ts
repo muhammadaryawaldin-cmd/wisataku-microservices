@@ -5,6 +5,7 @@ import { PrismaService } from '../prisma.service';
 
 @Injectable()
 export class DestinasiService {
+  // method baru untuk membuat destinasi baru
   constructor(private prisma: PrismaService) {}
 
   async create(createDestinasiDto: CreateDestinasiDto) {

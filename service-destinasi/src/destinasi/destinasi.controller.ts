@@ -15,4 +15,27 @@ export class DestinasiController {
   findOne(@Payload() id: number) {
     return this.destinasiService.findOne(Number(id));
   }
+
+  @MessagePattern('destinasi.create')
+create(
+  @Payload() data: { nama: string; kategori: string; hargaTiket: number },
+) {
+  return this.destinasiService.create(data);
+}
+
+@MessagePattern('destinasi.update')
+update(
+  @Payload()
+  payload: {
+    id: number;
+    data: { nama?: string; kategori?: string; hargaTiket?: number };
+  },
+) {
+  return this.destinasiService.update(Number(payload.id), payload.data);
+}
+
+@MessagePattern('destinasi.remove')
+remove(@Payload() id: number) {
+  return this.destinasiService.remove(Number(id));
+}
 }
